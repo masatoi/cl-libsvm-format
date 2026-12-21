@@ -186,7 +186,7 @@
 
 (defun first-label-integer-p (file &key (external-format #+clisp system::*default-file-encoding*
                                                          #+allegro excl:*default-external-format*
-                                                         #+sbcl :utf-8))
+                                                         #+(or sbcl dotcl) :utf-8))
   (with-open-file (stream file :direction :input :external-format external-format
                                #+clisp :buffered #+clisp t
                                #+allegro :mapped #+allegro t)
@@ -202,7 +202,7 @@
 
 (defun parse-file (file &key (external-format #+clisp system::*default-file-encoding*
                                               #+allegro excl:*default-external-format*
-                                              #+sbcl :utf-8)
+                                              #+(or sbcl dotcl) :utf-8)
                           (buffer-size 8192) (field-size 1024))
   (let ((label-type
           (if (first-label-integer-p file :external-format external-format)
